@@ -2,10 +2,10 @@
  * Token Pricing Engine for SwarmAgent
  *
  * Implements published pricing from:
- * - OpenAI (Codex): gpt-6.2-astra, gpt-6.2-sol, gpt-6.1-sol, gpt-6.1-terra,
+ * - OpenAI (Codex): gpt-6.3-astra, gpt-6.2-astra, gpt-6.2-sol, gpt-6.1-sol, gpt-6.1-terra,
  *   gpt-6-astra, gpt-6-sol, gpt-6-luna, gpt-5.6-sol, gpt-5.6-terra, gpt-5.6-luna
  * - DeepSeek: DeepSeek V4.1 Flash
- * - Google DeepMind (Antigravity): Gemini 4 Argon, Gemini 4 Carbon, Gemini 4 Hydrogen, Gemini 4 Neon, Gemini 3.8 Flash (with date-based promo pricing)
+ * - Google DeepMind (Antigravity): Gemini 4 Argon, Gemini 4 Carbon, Gemini 4 Hydrogen, Gemini 4 Neon, Gemini Helium, Gemini 3.8 Flash (with date-based promo pricing)
  * - Anthropic: Claude Opus/Sonnet 4.6 and 5.5, Claude Fable 5.1, Claude Haiku 5.5
  *
  * Rates are stored in USD per 1,000,000 (1M) tokens for:
@@ -46,6 +46,12 @@ export function normalizeModelName(rawModel: string): string {
  */
 const STATIC_PRICING_TABLE: Record<string, ModelPricing> = {
   // --- OpenAI / Codex Models ---
+  'gpt-6.3-astra': {
+    inputPerMillion: 8.0,
+    outputPerMillion: 40.0,
+    cachePerMillion: 0.4,
+    displayName: 'GPT-6.3 Astra',
+  },
   'gpt-6.2-astra': {
     inputPerMillion: 8.0,
     outputPerMillion: 40.0,
@@ -223,6 +229,12 @@ const STATIC_PRICING_TABLE: Record<string, ModelPricing> = {
     outputPerMillion: 7.5,
     cachePerMillion: 0.075,
     displayName: 'Gemini 4 Hydrogen',
+  },
+  'gemini-helium': {
+    inputPerMillion: 1.5,
+    outputPerMillion: 7.5,
+    cachePerMillion: 0.075,
+    displayName: 'Gemini Helium',
   },
   'gemini-2.5-pro': {
     inputPerMillion: 1.25,

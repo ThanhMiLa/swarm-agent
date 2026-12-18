@@ -31,6 +31,7 @@ describe('token-pricing', () => {
 
   describe('getModelPricing for Codex (OpenAI)', () => {
     it.each([
+      ['gpt-6.3-astra', 'GPT-6.3 Astra', 8.0, 40.0, 0.4],
       ['gpt-6.2-astra', 'GPT-6.2 Astra', 8.0, 40.0, 0.4],
       ['gpt-6.2-sol', 'GPT-6.2 Sol', 2.0, 10.0, 0.1],
     ])('matches %s with or without a provider prefix and reasoning suffix', (id, displayName, inputPerMillion, outputPerMillion, cachePerMillion) => {
@@ -222,6 +223,21 @@ describe('token-pricing', () => {
       expect(getModelPricing(name, '2027-01-01')).toEqual(p)
     })
 
+    it.each([
+      'Gemini Helium (High)',
+      'gemini-helium',
+      'google/gemini-helium',
+    ])('prices %s at the standard Gemini Helium rates', (name) => {
+      const p = getModelPricing(name, '2026-12-19')
+      expect(p).toEqual({
+        inputPerMillion: 1.5,
+        outputPerMillion: 7.5,
+        cachePerMillion: 0.075,
+        displayName: 'Gemini Helium',
+      })
+      expect(getModelPricing(name, '2027-01-01')).toEqual(p)
+    })
+
     it('applies promo rate for Gemini 3.8 Flash before or on 2026-12-31', () => {
       const p = getModelPricing('Gemini 3.8 Flash (High)', '2026-10-26')
       expect(p.inputPerMillion).toBe(0.75)
@@ -342,6 +358,12 @@ describe('token-pricing', () => {
       const cost = calculateTokenCost('Gemini 4 Neon (High)', 1_000_000, 100_000, 500_000, '2026-11-19')
       // 3.00 input + 1.50 output + 0.075 cache
       expect(cost).toBeCloseTo(4.575, 6)
+    })
+
+    it('computes exact cost for Gemini Helium turn', () => {
+      const cost = calculateTokenCost('Gemini Helium (High)', 1_000_000, 100_000, 500_000, '2026-12-19')
+      // 1.50 input + 0.75 output + 0.0375 cache
+      expect(cost).toBeCloseTo(2.2875, 6)
     })
   })
 
