@@ -59,7 +59,7 @@ export function summarizeDailyModelUsage(day: DailyUsageStats): ProviderModelUsa
     const displayModel = providerId === 'deepseek'
       ? canonicalModel
         .replace(/-free(?=\s*(?:\(|$))/i, '')
-        .replace(/^(?:[^/]+\/)*deepseek-v4\.1-flash(?=\s*(?:\(|$))/i, 'DeepSeek V4.1 Flash 1017')
+        .replace(/^(?:[^/]+\/)*deepseek-v4\.1-flash(?=\s*(?:\(|$))/i, 'DeepSeek V4.1 Flash 1214')
       : canonicalModel
     const key = JSON.stringify([providerId, displayModel])
     let usage = models.get(key)

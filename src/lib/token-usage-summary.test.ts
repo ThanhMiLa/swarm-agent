@@ -184,7 +184,7 @@ describe('model provider usage', () => {
     expect(rows).toHaveLength(1)
     expect(rows[0]).toEqual({
       providerId: 'deepseek',
-      model: 'DeepSeek V4.1 Flash 1017',
+      model: 'DeepSeek V4.1 Flash 1214',
       promptCount: 6,
       inputTokens: 3_000_000,
       outputTokens: 300_000,
@@ -207,7 +207,7 @@ describe('model provider usage', () => {
       model('opencode', 'deepseek-flash (high)'),
     ]))
     expect(rows.map((row) => row.model)).toEqual([
-      'DeepSeek V4.1 Flash 1017 (max)', 'DeepSeek V4.1 Flash 1017 (high)',
+      'DeepSeek V4.1 Flash 1214 (max)', 'DeepSeek V4.1 Flash 1214 (high)',
     ])
     expect(rows.map((row) => row.promptCount)).toEqual([4, 2])
   })
@@ -219,7 +219,7 @@ describe('model provider usage', () => {
     ])
     const rows = summarizeDailyModelUsage(stats)
     expect(rows).toHaveLength(1)
-    expect(rows[0].model).toBe('DeepSeek V4.1 Flash 1017')
+    expect(rows[0].model).toBe('DeepSeek V4.1 Flash 1214')
     expect(rows[0].promptCount).toBe(4)
     expect(rows[0].totalTokens).toBe(stats.totalTokens)
     expect(rows[0].cost).toBeCloseTo(calculateDailyCost(stats))
@@ -232,7 +232,7 @@ describe('model provider usage', () => {
       model('opencode', 'another-model-free'),
     ]))
     expect(rows.map((row) => row.model)).toEqual([
-      'DeepSeek V4.1 Flash 1017 (max)',
+      'DeepSeek V4.1 Flash 1214 (max)',
       'another-model-free',
     ])
   })
@@ -245,7 +245,7 @@ describe('model provider usage', () => {
     ])
     const rows = summarizeDailyModelUsage(stats)
     expect(rows).toHaveLength(1)
-    expect(rows[0].model).toBe('DeepSeek V4.1 Flash 1017')
+    expect(rows[0].model).toBe('DeepSeek V4.1 Flash 1214')
     expect(rows[0].promptCount).toBe(6)
     expect(rows[0].totalTokens).toBe(stats.totalTokens)
     expect(rows[0].cost).toBeCloseTo(calculateDailyCost(stats))
